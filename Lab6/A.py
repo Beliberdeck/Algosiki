@@ -10,7 +10,7 @@ for row_index in range(size):
     matrix.append(row)
 
 is_ok = True
-# У простого неориентированного графа диагональ нулевая, а матрица симметрична.
+# проверяем две вещи: петель нет, а каждое ребро видно в обе стороны
 for i in range(size):
     if matrix[i][i] != 0:             
         is_ok = False

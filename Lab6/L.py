@@ -22,7 +22,7 @@ while stack:
         if not visited[neighbor]:
             visited[neighbor] = True
             stack.append(neighbor)
-            # В дерево DFS входит ребро, по которому впервые нашли соседа.
+            # ребро идёт в дерево, если через него впервые добрались до соседа
             tree_edges.append((current, neighbor))   
 
 for a, b in tree_edges:

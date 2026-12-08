@@ -5,12 +5,12 @@ n = int(numbers[0])
 m = int(numbers[1])
 
 
-# В DSU lider хранит родителя, каждый корень сначала указывает на себя.
+# в DSU lider хранит родителя, в начале каждый сам себе корень
 lider = list(range(n + 1))
 
 def find_lider(vertex):
     while lider[vertex] != vertex:
-        # Переход к деду сокращает путь до представителя.
+        # перепрыгиваем через родителя, чтобы в следующий раз путь был короче
         lider[vertex] = lider[lider[vertex]]
         vertex = lider[vertex]
     return vertex
@@ -25,6 +25,6 @@ for i in range(m):
         lider[lider_a] = lider_b        
         groups -= 1
 
-# Связный граф с n - 1 рёбрами является деревом.
+# одна компонента и n - 1 рёбер — это дерево
 is_tree = (m == n - 1) and (groups == 1)
 print("YES" if is_tree else "NO")

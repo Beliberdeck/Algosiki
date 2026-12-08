@@ -10,14 +10,14 @@ for row_index in range(n):
     begin = 2 + row_index * m
     maze.append(list(map(int, numbers[begin:begin + m])))
 
-# dist хранит число шагов от входа, -1 означает, что клетка ещё не найдена.
+# в dist считаем шаги от входа, -1 значит, что ещё не дошли
 dist = [[-1] * m for _ in range(n)]
 dist[0][0] = 0                         
 queue = deque([(0, 0)])
 
 moves = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
-# BFS по клеткам находит кратчайший путь при одинаковой цене шага.
+# в BFS первый найденный путь до клетки самый короткий
 while queue:
     row, col = queue.popleft()
     for dr, dc in moves:

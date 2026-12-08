@@ -14,13 +14,13 @@ visited[start] = True
 stack = [start]                        
 count = 0
 
-# DFS считает вершины, достижимые из start.
+# стеком обходим всё, куда можно дойти из start
 while stack:
     current = stack.pop()               
     count += 1
     for neighbor in range(n):
         if matrix[current][neighbor] == '1' and not visited[neighbor]:
-            # Отмечаем вершину при добавлении в стек, чтобы посчитать её один раз.
+            # отмечаем соседа сразу, чтобы не положить его в стек дважды
             visited[neighbor] = True
             stack.append(neighbor)
 

@@ -13,12 +13,12 @@ start = int(numbers[1 + n * n]) - 1
 finish = int(numbers[2 + n * n]) - 1
 
 NOT_VISITED = -2
-# predok хранит предыдущую вершину на кратчайшем пути и отмечает посещение.
+# в predok записываем, откуда пришли, и заодно отмечаем посещение
 predok = [NOT_VISITED] * n
 predok[start] = -1                     
 
 queue = deque([start])                  
-# Очередь BFS обрабатывает вершины по числу рёбер от старта.
+# BFS сначала разбирает вершины в одном шаге от старта, потом в двух и так дальше
 while queue:
     current = queue.popleft()
     for neighbor in range(n):
@@ -33,7 +33,7 @@ elif start == finish:
 else:
     path = []
     current = finish
-    # По предкам идём от финиша к старту, затем разворачиваем путь.
+    # по predok идём назад от финиша, потом переворачиваем список
     while current != -1:                
         path.append(current + 1)
         current = predok[current]
