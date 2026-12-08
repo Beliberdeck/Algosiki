@@ -13,4 +13,3 @@
 | 5 | Двоичные деревья поиска                       | [Lab5](https://github.com/Beliberdeck/Algosiki/tree/main/Lab5) |
 | 6 | Невзвешенные графы, DFS и BFS                 | [Lab6](https://github.com/Beliberdeck/Algosiki/tree/main/Lab6) |
 | 7 | Взвешенные графы. Алгоритмы Дейкстры и Флойда | [Lab7](https://github.com/Beliberdeck/Algosiki/tree/main/Lab7) |
-| 8 | Алгоритмы на строках                          | [Lab8](https://github.com/Beliberdeck/Algosiki/tree/main/Lab8) |
