@@ -41,7 +41,7 @@ def inorder(L, R):
     res, st = [], []
     cur = 0 if L else -1
     while st or cur != -1:
-        # Сначала спускаемся влево, чтобы меньшие ключи попали в результат первыми.
+        # идём влево, чтобы сначала вывести меньшие ключи
         while cur != -1:
             st.append(cur)
             cur = L[cur]
@@ -52,5 +52,5 @@ def inorder(L, R):
 
 
 val, L, R, cnt = build(read_seq())
-# Симметричный обход задаёт порядок вывода узлов с двумя детьми.
+# узлы с двумя детьми выводим в том же порядке
 print("\n".join(str(val[u]) for u in inorder(L, R) if L[u] != -1 and R[u] != -1))

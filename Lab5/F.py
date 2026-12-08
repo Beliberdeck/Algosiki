@@ -40,7 +40,7 @@ def inorder(L, R):
     res, st = [], []
     cur = 0 if L else -1
     while st or cur != -1:
-        # Стек откладывает посещение узла до завершения левого поддерева.
+        # сначала разбираем левую ветку, а сам узел ждёт в стеке
         while cur != -1:
             st.append(cur)
             cur = L[cur]
@@ -51,5 +51,5 @@ def inorder(L, R):
 
 
 val, L, R, cnt = build(read_seq())
-# Из обхода по возрастанию берём только листья.
+# выводим только листья в порядке обхода
 print("\n".join(str(val[u]) for u in inorder(L, R) if L[u] == -1 and R[u] == -1))

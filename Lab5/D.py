@@ -24,7 +24,7 @@ def build(seq):
             if x == val[cur]:
                 cnt[cur] += 1
                 break
-            # Вставка спускается по правилу BST до первой свободной ссылки.
+            # спускаемся по дереву, пока не найдём свободное место для ключа
             nxt = L[cur] if x < val[cur] else R[cur]
             if nxt == -1:
                 val.append(x); L.append(-1); R.append(-1); cnt.append(1)

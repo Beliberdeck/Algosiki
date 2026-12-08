@@ -23,7 +23,7 @@ def build(seq):
             if x == val[cur]:
                 cnt[cur] += 1
                 break
-            # Левое поддерево хранит меньшие ключи, правое — большие.
+            # меньшие ключи ищем слева, большие справа
             nxt = L[cur] if x < val[cur] else R[cur]
             if nxt == -1:
                 val.append(x); L.append(-1); R.append(-1); cnt.append(1)
@@ -53,5 +53,5 @@ def inorder(L, R):
 
 
 val, L, R, cnt = build(read_seq())
-# У узла с одним ребёнком ровно одна из ссылок равна -1.
+# если ровно одна ссылка равна -1, у узла один ребёнок
 print("\n".join(str(val[u]) for u in inorder(L, R) if (L[u] == -1) != (R[u] == -1)))
