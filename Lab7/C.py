@@ -12,7 +12,7 @@ def main():
     previous = [-1] * n
 
     for _ in range(n):
-        # Дейкстра выбирает вершину с минимальным предварительным расстоянием.
+        # берём вершину с самым коротким путём из тех, что ещё не разобрали
         vertex = min(
             (v for v in range(n) if not visited[v]),
             key=distances.__getitem__,
@@ -24,7 +24,7 @@ def main():
             if weight < 0:
                 continue
             candidate = distances[vertex] + weight
-            # При улучшении расстояния запоминаем, через какую вершину пришли.
+            # нашли путь покороче — запоминаем, откуда пришли
             if candidate < distances[neighbor]:
                 distances[neighbor] = candidate
                 previous[neighbor] = vertex
@@ -32,7 +32,7 @@ def main():
     if distances[finish] == infinity:
         print(-1)
         return
-    # Собираем путь от финиша к старту по цепочке previous.
+    # от финиша идём назад по previous до старта
     path = []
     vertex = finish
     while vertex != -1:

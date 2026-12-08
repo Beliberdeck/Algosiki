@@ -6,7 +6,7 @@ def main():
     n = next(data)
     distances = [[next(data) for _ in range(n)] for _ in range(n)]
 
-    # Флойд проверяет для каждой пары, выгодно ли пройти через k.
+    # во Флойде для каждой пары пробуем путь через k
     for k, via in enumerate(distances):
         for row in distances:
             to_k = row[k]
@@ -15,7 +15,7 @@ def main():
                 if candidate < row[j]:
                     row[j] = candidate
 
-    # Отрицательное расстояние из вершины в себя означает отрицательный цикл.
+    # если путь из вершины в себя ушёл в минус, есть отрицательный цикл
     if any(row[i] < 0 for i, row in enumerate(distances)):
         print(-1)
         return

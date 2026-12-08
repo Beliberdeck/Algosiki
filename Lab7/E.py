@@ -12,12 +12,12 @@ def main():
         )
         trips[village].append((departure, destination, arrival))
 
-    # Сортируем по отправлению, чтобы с конца обработать доступные рейсы.
+    # сортируем по времени выезда, чтобы брать доступные рейсы с конца
     for routes in trips:
         routes.sort()
 
     infinity = float('inf')
-    # earliest хранит лучшее известное время прибытия в каждое село.
+    # в earliest держим самое раннее найденное время приезда в село
     earliest = [infinity] * n
     earliest[start] = 0
     queue = deque([start])
@@ -26,7 +26,7 @@ def main():
         routes = trips[village]
         # Более раннее прибытие открывает доступ к новым рейсам.
         while routes and routes[-1][0] >= earliest[village]:
-            # Убираем рейс после обработки: его время прибытия фиксировано.
+            # рейс после проверки убираем, время его прибытия всё равно то же
             _, destination, arrival = routes.pop()
             if arrival < earliest[destination]:
                 earliest[destination] = arrival

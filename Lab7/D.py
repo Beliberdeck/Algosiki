@@ -16,16 +16,16 @@ def main():
     distances = [infinity] * n
     distances[0] = 0
     queue = [(0, 0)]
-    # Куча выбирает следующую запись с минимальной стоимостью.
+    # достаём из кучи город с самой дешёвой записью
     while queue:
         cost, city = heappop(queue)
-        # Запись устарела, если найден более дешёвый путь в город.
+        # если уже знаем, как доехать дешевле, пропускаем запись
         if cost != distances[city]:
             continue
         if city == n - 1:
             print(cost)
             return
-        # Переезд к любому соседу оплачивается по цене выезда из city.
+        # для всех соседей цена выезда одна и та же, берём её из prices[city]
         candidate = cost + prices[city]
         for neighbor in graph[city]:
             if candidate < distances[neighbor]:

@@ -10,11 +10,11 @@ def main():
         row[i] = 0
     for _ in range(m):
         u, v, length = next(data) - 1, next(data) - 1, next(data)
-        # Для нескольких дорог между зданиями сохраняем самую короткую.
+        # если дорог между двумя зданиями несколько, берём самую короткую
         if length < distances[u][v]:
             distances[u][v] = distances[v][u] = length
 
-    # Флойд вычисляет кратчайшие расстояния между всеми зданиями.
+    # Флойд считает короткие пути между всеми парами зданий
     for k, via in enumerate(distances):
         for row in distances:
             to_k = row[k]
@@ -23,7 +23,7 @@ def main():
                 if candidate < row[j]:
                     row[j] = candidate
 
-    # Столовую ставим там, где самое дальнее здание ближе всего. При равенстве берём меньший номер.
+    # сравниваем самые дальние здания и выбираем, где это расстояние меньше. При равенстве берём меньший номер
     best = min(range(n), key=lambda building: max(distances[building]))
     print(best + 1)
 
