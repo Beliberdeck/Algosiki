@@ -20,6 +20,7 @@ def build(seq):
             continue
         cur = 0
         while True:
+            # cnt хранит число появлений ключа в исходной последовательности.
             if x == val[cur]:
                 cnt[cur] += 1
                 break
@@ -50,4 +51,5 @@ def inorder(L, R):
 
 
 val, L, R, cnt = build(read_seq())
+# Симметричный обход упорядочивает пары по ключу.
 print("\n".join("%d %d" % (val[u], cnt[u]) for u in inorder(L, R)))

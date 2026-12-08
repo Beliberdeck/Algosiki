@@ -13,10 +13,12 @@ moves = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 for start_row in range(rows):
     for start_col in range(cols):
         if grid[start_row][start_col] == '#' and not visited[start_row][start_col]:
+            # Новая непосещённая клетка с # начинает отдельный кусок.
             pieces += 1
             visited[start_row][start_col] = True
             stack = [(start_row, start_col)]
 
+            # DFS помечает весь кусок по соседству через общую сторону.
             while stack:
                 row, col = stack.pop()
                 for dr, dc in moves:

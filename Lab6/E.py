@@ -19,6 +19,7 @@ def main():
         if visited[start]:
             continue                    
 
+        # Каждый новый запуск DFS собирает одну компоненту связности.
         visited[start] = True
         stack = [start]
         component = []
@@ -27,6 +28,7 @@ def main():
             current = stack.pop()
             component.append(current)
             for neighbor in neighbors[current]:
+                # Ставим отметку при добавлении, чтобы вершина не попала в стек повторно.
                 if not visited[neighbor]:
                     visited[neighbor] = True
                     stack.append(neighbor)

@@ -13,6 +13,7 @@ for source in range(n):
     for target in range(n):
         vhodnaya_stepen[target] += matrix[source][target]
 
+# В алгоритме Кана здесь хранятся вершины без оставшихся входящих рёбер.
 svobodnye = []                      
 for vertex in range(n):
     if vhodnaya_stepen[vertex] == 0:
@@ -22,10 +23,12 @@ removed = 0
 while svobodnye:
     current = svobodnye.pop()
     removed += 1
+    # При снятии вершины уменьшаем входные степени её соседей.
     for target in range(n):
         if matrix[current][target] == 1:
             vhodnaya_stepen[target] -= 1        
             if vhodnaya_stepen[target] == 0:
                 svobodnye.append(target)        
 
+# Если сняты не все вершины, в оставшемся графе есть цикл.
 print(0 if removed == n else 1)

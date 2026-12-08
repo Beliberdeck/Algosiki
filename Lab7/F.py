@@ -10,10 +10,12 @@ def main():
         for _ in range(n)
     ]
 
+    # Флойд по очереди разрешает каждую вершину k как промежуточную.
     for k, via in enumerate(distances):
         for row in distances:
             to_k = row[k]
             for j, from_k in enumerate(via):
+                # Сравниваем текущий путь с маршрутом до k и дальше до j.
                 candidate = to_k + from_k
                 if candidate < row[j]:
                     row[j] = candidate

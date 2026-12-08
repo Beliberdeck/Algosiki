@@ -51,6 +51,7 @@ def inorder(L, R):
 
 def bfs(L, R):
     order = [0] if L else []
+    # order служит очередью BFS: добавленные дети тоже попадут в обход.
     for u in order:
         if L[u] != -1: order.append(L[u])
         if R[u] != -1: order.append(R[u])

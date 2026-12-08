@@ -20,6 +20,7 @@ def build(seq):
             continue
         cur = 0
         while True:
+            # Повтор увеличивает cnt существующего узла.
             if x == val[cur]:
                 cnt[cur] += 1
                 break
@@ -50,4 +51,5 @@ def inorder(L, R):
 
 
 val, L, R, cnt = build(read_seq())
+# В val по одному элементу на каждый различный ключ.
 print(len(val))

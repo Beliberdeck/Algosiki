@@ -17,6 +17,7 @@ def add(x):
         buckets.append([x])
         maxes.append(x)
         return
+    # Бинарный поиск по максимумам выбирает блок, второй поиск — позицию вставки.
     i = bisect_left(maxes, x)
     if i == len(buckets):
         i -= 1
@@ -37,6 +38,7 @@ def add(x):
 
 
 def nxt(x):
+    # Пропускаем блоки, в которых все ключи меньше x.
     i = bisect_left(maxes, x)
     if i == len(buckets):
         return -1

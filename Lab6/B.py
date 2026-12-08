@@ -11,6 +11,7 @@ for row_index in range(size):
 istoki = []     
 stoki = []      
 
+# Столбец вершины задаёт входящие дуги, строка — исходящие.
 for vertex in range(size):
     has_incoming = False
     for other in range(size):
@@ -22,6 +23,7 @@ for vertex in range(size):
         if matrix[vertex][other] == 1:
             has_outgoing = True
 
+    # Исток не имеет входящих дуг, сток — исходящих.
     if not has_incoming:
         istoki.append(vertex + 1)
     if not has_outgoing:

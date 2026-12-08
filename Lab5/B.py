@@ -24,6 +24,7 @@ def build(seq):
             if x == val[cur]:
                 cnt[cur] += 1
                 break
+            # По сравнению ключей выбираем ветку, пока не найдём свободное место.
             nxt = L[cur] if x < val[cur] else R[cur]
             if nxt == -1:
                 val.append(x); L.append(-1); R.append(-1); cnt.append(1)
@@ -55,6 +56,7 @@ levels = 0
 cur = [0] if L else []
 while cur:
     levels += 1
+    # В nxt собираем детей текущего уровня для следующего шага.
     nxt = []
     for u in cur:
         if L[u] != -1: nxt.append(L[u])

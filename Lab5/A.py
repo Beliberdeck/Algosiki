@@ -26,6 +26,7 @@ def add(x):
         root = Node(x)
         return True
     cur = root
+    # В BST меньшие ключи идут влево, большие вправо.
     while True:
         if x == cur.v:
             return False
@@ -44,6 +45,7 @@ def add(x):
 def delete(x):
     global root
     parent, cur = None, root
+    # Запоминаем родителя, чтобы после удаления переподвязать его ссылку.
     while cur and cur.v != x:
         parent = cur
         cur = cur.l if x < cur.v else cur.r
@@ -76,6 +78,7 @@ def print_tree(out):
     levels = []
     while st or cur:
         while cur:
+            # Стек сохраняет узел и его глубину, пока обходим левую ветку.
             st.append((cur, level))
             cur = cur.l
             level += 1
