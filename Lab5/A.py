@@ -1,6 +1,7 @@
 import sys
 
 
+# Узел хранит ключ v и ссылки l, r на левого и правого ребёнка.
 class Node:
     __slots__ = ("v", "l", "r")
 
@@ -10,38 +11,46 @@ class Node:
         self.r = None
 
 
+# Изначально дерево пустое, корня нет.
 root = None
 
 
+# На каждом шаге поиска отбрасываем неподходящее поддерево.
 def search(x):
     cur = root
     while cur and cur.v != x:
         cur = cur.l if x < cur.v else cur.r
+    # None означает, что ключа нет; иначе нашли нужный узел.
     return cur is not None
 
 
 def add(x):
     global root
+    # При первой вставке создаём корень.
     if root is None:
         root = Node(x)
         return True
     cur = root
     # меньше текущего ключа — идём влево, больше — вправо
     while True:
+        # Дубликаты не добавляем.
         if x == cur.v:
             return False
         if x < cur.v:
+            # Пустая левая ссылка — место для нового меньшего ключа.
             if cur.l is None:
                 cur.l = Node(x)
                 return True
             cur = cur.l
         else:
+            # Аналогично вставляем больший ключ в свободную правую ветку.
             if cur.r is None:
                 cur.r = Node(x)
                 return True
             cur = cur.r
 
 
+# Ищем удаляемый узел и перестраиваем ссылки, сохраняя порядок дерева.
 def delete(x):
     global root
     parent, cur = None, root
@@ -55,14 +64,18 @@ def delete(x):
     if cur.l and cur.r:
         # меняем значение с максимумом левого поддерева и удаляем этот максимум
         pp, m = cur, cur.l
+        # Максимум левого поддерева находится в крайней правой вершине.
         while m.r:
             pp, m = m, m.r
+        # Копируем ключ предшественника, затем удалим исходный узел предшественника.
         cur.v = m.v
         parent, cur = pp, m
     # теперь у cur максимум один ребенок подвязываем его к родителю
     child = cur.l if cur.l else cur.r
+    # При удалении корня меняем root.
     if parent is None:
         root = child
+    # Перенаправляем именно ту ссылку, которая вела к удалённому узлу.
     elif parent.l is cur:
         parent.l = child
     else:
@@ -83,6 +96,7 @@ def print_tree(out):
             cur = cur.l
             level += 1
         cur, level = st.pop()
+        # Количество точек равно глубине вершины.
         out.append("." * level + str(cur.v))
         cur = cur.r
         level += 1
