@@ -1,6 +1,8 @@
 import sys
 
 
+# Принимает: аргументов нет, читает матрицу весов из ввода.
+# Возвращает: None, печатает вес самого короткого пути между разными вершинами или -1.
 def main():
     # считываем число вершин и матрицу весов
     # тут отрицательные числа тоже веса рёбер, а не обозначение отсутствующего ребра
@@ -27,11 +29,13 @@ def main():
         return
     # если отрицательных циклов нет, ищем самое маленькое расстояние между разными вершинами
     # диагональ пропускаем чтобы не учитывать путь из вершины в неё саму
-    print(min(
-        (distance for i, row in enumerate(distances)
-         for j, distance in enumerate(row) if i != j),
-        default=-1,
-    ))
+    shortest = float('inf')
+    for i, row in enumerate(distances):
+        for j, distance in enumerate(row):
+            if i != j and distance < shortest:
+                shortest = distance
+
+    print(-1 if shortest == float('inf') else shortest)
 
 
 if __name__ == "__main__":

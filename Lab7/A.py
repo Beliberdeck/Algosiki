@@ -1,6 +1,8 @@
 import sys
 
 
+# Принимает: аргументов нет, читает матрицу весов, старт и финиш из ввода.
+# Возвращает: None, печатает длину кратчайшего пути или -1.
 def main():
     # считываем количество вершин, старт, финиш и матрицу весов
     # вычитаем 1 из номеров чтобы получить индексы, -1 в матрице значит что ребра нет
@@ -17,11 +19,14 @@ def main():
     # ищем вершину с самым маленьким расстоянием среди тех которые ещё не обработали
     # если дошли до финиша или дальше пути нет, заканчиваем поиск
     for _ in range(n):
-        vertex = min(
-            (v for v in range(n) if not visited[v]),
-            key=distances.__getitem__,
-        )
-        if distances[vertex] == infinity or vertex == finish:
+        vertex = -1
+        best_distance = infinity
+        for v in range(n):
+            if not visited[v] and distances[v] < best_distance:
+                vertex = v
+                best_distance = distances[v]
+
+        if vertex == -1 or vertex == finish:
             break
         visited[vertex] = True
         # смотрим соседей и считаем сколько будет стоить путь до них через текущую вершину

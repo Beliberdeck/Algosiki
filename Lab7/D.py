@@ -2,6 +2,8 @@ import sys
 from heapq import heappop, heappush
 
 
+# Принимает: аргументов нет, читает цены топлива и список дорог из ввода.
+# Возвращает: None, печатает минимальную стоимость поездки или -1.
 def main():
     # считываем сколько городов, цены бензина и дороги между городами
     # дороги двусторонние, но цена проезда зависит от того из какого города выезжаем
@@ -9,8 +11,10 @@ def main():
     n = next(data)
     prices = [next(data) for _ in range(n)]
     graph = [[] for _ in range(n)]
-    for _ in range(next(data)):
-        u, v = next(data) - 1, next(data) - 1
+    road_count = next(data)
+    for _ in range(road_count):
+        u = next(data) - 1
+        v = next(data) - 1
         graph[u].append(v)
         graph[v].append(u)
 

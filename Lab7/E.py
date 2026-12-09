@@ -2,16 +2,20 @@ import sys
 from collections import deque
 
 
+# Принимает: аргументов нет, читает расписание автобусов, старт и финиш из ввода.
+# Возвращает: None, печатает самое раннее время прибытия или -1.
 def main():
     # считываем деревни, старт, финиш и расписание автобусов
     # для каждой деревни храним время выезда, куда едет автобус и когда приезжает
     data = iter(map(int, sys.stdin.buffer.read().split()))
     n, start, finish = next(data), next(data) - 1, next(data) - 1
     trips = [[] for _ in range(n)]
-    for _ in range(next(data)):
-        village, departure, destination, arrival = (
-            next(data) - 1, next(data), next(data) - 1, next(data)
-        )
+    trip_count = next(data)
+    for _ in range(trip_count):
+        village = next(data) - 1
+        departure = next(data)
+        destination = next(data) - 1
+        arrival = next(data)
         trips[village].append((departure, destination, arrival))
 
     # сортируем автобусы по времени отправления
