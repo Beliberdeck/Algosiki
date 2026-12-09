@@ -16,13 +16,11 @@ for row_index in range(n):
 visited = [False] * n
 visited[start] = True
 stack = [start]                        
-count = 0
 
 # достаём из стека последнюю добавленную вершину и увеличиваем счётчик
 # смотрим её соседей и добавляем тех в которых ещё не были
 while stack:
     current = stack.pop()               
-    count += 1
     for neighbor in range(n):
         if matrix[current][neighbor] == '1' and not visited[neighbor]:
             visited[neighbor] = True
@@ -30,4 +28,4 @@ while stack:
 
 # выводим количество найденных вершин вместе с начальной
 # это и есть размер компоненты в которой находится старт
-print(count)
+print(sum(visited))

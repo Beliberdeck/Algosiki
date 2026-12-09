@@ -23,7 +23,7 @@ predok[start] = -1
 # достаём вершины из начала очереди и добавляем новых соседей в конец
 # так сначала проверяются ближайшие вершины, а при первом посещении запоминаем откуда пришли
 queue = deque([start])                  
-while queue:
+while queue and predok[finish] == NOT_VISITED:
     current = queue.popleft()
     for neighbor in range(n):
         if matrix[current][neighbor] == '1' and predok[neighbor] == NOT_VISITED:

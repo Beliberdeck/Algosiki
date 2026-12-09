@@ -10,10 +10,10 @@ m = int(numbers[1])
 # так пары (a,b) и (b,a) будут одинаковыми и set уберёт повторы
 unique_edges = set()                    
 for i in range(m):
-    first_konets = int(numbers[2 + 2 * i])         
-    second_konets = int(numbers[3 + 2 * i])         
-    if first_konets != second_konets:                          
-        unique_edges.add((min(first_konets, second_konets), max(first_konets, second_konets)))
+    a = int(numbers[2 + 2 * i])
+    b = int(numbers[3 + 2 * i])
+    if a != b:
+        unique_edges.add((min(a, b), max(a, b)))
 
 # в полном графе каждая вершина соединена со всеми остальными
 # считаем сколько всего должно быть разных рёбер по формуле n*(n-1)/2 и сравниваем

@@ -13,9 +13,9 @@ for row_index in range(n):
 # складываем значения в каждом столбце матрицы
 # так узнаём сколько рёбер входит в каждую вершину
 vhodnaya_stepen = [0] * n
-for source in range(n):
-    for target in range(n):
-        vhodnaya_stepen[target] += matrix[source][target]
+for row in matrix:
+    for target, edge in enumerate(row):
+        vhodnaya_stepen[target] += edge
 
 # собираем вершины в которые сейчас не входит ни одно ребро
 # с них можно начинать удалять вершины из графа

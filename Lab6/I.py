@@ -12,14 +12,16 @@ hody_konya = [(1, 2), (2, 1), (-1, 2), (-2, 1),
 
 # в predok храним клетки в которых уже были и откуда в них пришли
 # начальную клетку сразу добавляем в очередь, её предшественник None
-predok = {(start_x, start_y): None}
-queue = deque([(start_x, start_y)])
+start = (start_x, start_y)
+finish = (finish_x, finish_y)
+predok = {start: None}
+queue = deque([start])
 
 # BFS перебирает клетки сначала за один ход, потом за два и так далее
 # если нашли новую клетку, запоминаем откуда пришли и добавляем её в очередь
 while queue:
     x, y = queue.popleft()
-    if (x, y) == (finish_x, finish_y):
+    if (x, y) == finish:
         break                          
     for dx, dy in hody_konya:
         new_x = x + dx
@@ -32,7 +34,7 @@ while queue:
 # от конечной клетки идём назад по предшественникам до начальной
 # переворачиваем путь, выводим количество ходов и все координаты
 path = []
-cell = (finish_x, finish_y)
+cell = finish
 while cell is not None:
     path.append(cell)
     cell = predok[cell]

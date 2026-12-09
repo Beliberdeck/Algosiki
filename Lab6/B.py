@@ -16,15 +16,8 @@ istoki = []
 stoki = []      
 
 for vertex in range(size):
-    has_incoming = False
-    for other in range(size):
-        if matrix[other][vertex] == 1:
-            has_incoming = True
-
-    has_outgoing = False
-    for other in range(size):
-        if matrix[vertex][other] == 1:
-            has_outgoing = True
+    has_incoming = any(row[vertex] for row in matrix)
+    has_outgoing = any(matrix[vertex])
 
     if not has_incoming:
         istoki.append(vertex + 1)

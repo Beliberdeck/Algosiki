@@ -17,7 +17,7 @@ is_ok = True
 for i in range(size):
     if matrix[i][i] != 0:             
         is_ok = False
-    for j in range(size):
+    for j in range(i):
         if matrix[i][j] != matrix[j][i]: 
             is_ok = False
 
